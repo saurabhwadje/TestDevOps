@@ -1,0 +1,42 @@
+{
+  "name": "@adam-sv/auth-connector-api",
+  "version": "0.0.1",
+  "main": "index.js",
+  "repository": "git@gitlab.adam-sv.com:adam-sv/auth-connector-api.git",
+  "license": "Proprietary",
+  "private": true,
+  "dependencies": {
+    "@node-saml/passport-saml": "^4.0.4",
+    "dotenv": "^16.0.3",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "memorystore": "^1.6.7",
+    "node-fetch": "^2",
+    "passport": "^0.6.0"
+  },
+  "devDependencies": {
+    "@adam-sv/prettier-plugin": "^1.0.0-cabin-upgrades.43",
+    "@types/express": "^4.17.17",
+    "@types/express-session": "^1.17.7",
+    "@types/node": "^18.15.5",
+    "@types/node-fetch": "^2",
+    "@types/passport": "^1.0.12",
+    "concurrently": "^8.2.0",
+    "nodemon": "^2.0.22",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.1.6"
+  },
+  "prettier": "@adam-sv/prettier-plugin",
+  "eslintConfig": {
+    "extends": [
+      "plugin:@adam-sv/eslint-plugin/recommended"
+    ]
+  },
+  "scripts": {
+    "dev": "concurrently \"npx tsc --watch\" \"nodemon -q dist/index.js\"",
+    "start": "node dist/index.js",
+    "watch": "nodemon src/index.ts ",
+    "build": "tsc"
+  },
+  "packageManager": "yarn@1.22.19"
+}
